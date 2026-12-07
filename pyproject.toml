@@ -6,7 +6,6 @@ build-backend = "setuptools.build_meta"
 name = "bluesky-widgets"
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
-    "License :: OSI Approved :: BSD License",
     "Natural Language :: English",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -20,7 +19,7 @@ dependencies = [
     "suitcase-utils<=0.5.3",
 ]
 dynamic = ["version"]
-license = { file = "LICENSE" }
+license-files = ["LICENSE"]
 readme = "README.rst"
 requires-python = ">=3.11"
 
@@ -64,6 +63,7 @@ dev = [
     "pytest-qt",
     "pyyaml",
     "ruff",
+    "setuptools",
     "sphinx",
     "sphinx-copybutton",
     "sphinx_rtd_theme",
