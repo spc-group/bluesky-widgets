@@ -1,3 +1,60 @@
+[project]
+requires-python = ">= 3.6"
+authors = [
+  {name = "Brookhaven National Lab", email = "dallan@bnl.gov"},
+]
+description = "Toolbox of widgets for visualizing streaming data"
+readme = "README.rst"
+license = "BSD (3-clause)"
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Natural Language :: English",
+  "Programming Language :: Python :: 3",
+]
+dependencies = [
+  "bluesky-live >=0.0.7",
+  "numpy",
+  "suitcase-utils <=0.5.3",
+]
+
+[project.urls]
+Repository = "https://github.com/bluesky/bluesky-widgets"
+
+[project.optional-dependencies]
+pyqt5 = [
+  "PyQt5",
+  "qtpy",
+  "matplotlib",
+]
+pyside2 = [
+  "PySide2",
+  "qtpy",
+  "matplotlib",
+]
+jupyter = [
+  "ipywidgets",
+  "ipympl",
+  "matplotlib",
+]
+examples = [
+  # These are required for running most of the examples.
+  "bluesky",
+  "databroker",
+  "ophyd>=1.5.3",
+  "pyzmq",
+  "suitcase-msgpack",
+]
+complete = [
+  "bluesky-widgets[examples, jupyter, pyside2, pyqt5]"
+]
+
+[project.gui_scripts]
+queue-monitor = "bluesky_widgets.apps.queue_monitor.main:main""
+
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
 [tool.black]
 line-length = 115
 target-version = ['py37']
@@ -22,3 +79,4 @@ exclude = '''
   | versioneer.py
 )
 '''
+
