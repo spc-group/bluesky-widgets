@@ -388,7 +388,7 @@ class QtReQueueControls(QWidget):
         cb_checked = cb_enabled and queue_autostart_enabled
         self._cb_queue_autostart.setEnabled(cb_enabled)
 
-        self._cb_queue_autostart.setChecked(Qt.Checked if cb_checked else Qt.Unchecked)
+        self._cb_queue_autostart.setCheckState(Qt.Checked if cb_checked else Qt.Unchecked)
 
     def _pb_queue_start_clicked(self):
         try:
@@ -2137,7 +2137,7 @@ class _QtReViewer(QWidget):
 
         # Start with 'detailed' view (show optional parameters)
         self._wd_editor = _QtRePlanEditorTable(self.model, editable=False, detailed=True)
-        self._cb_show_optional.setChecked(Qt.Checked if self._wd_editor.detailed else Qt.Unchecked)
+        self._cb_show_optional.setCheckState(Qt.Checked if self._wd_editor.detailed else Qt.Unchecked)
 
         vbox = QVBoxLayout()
         hbox = QHBoxLayout()
