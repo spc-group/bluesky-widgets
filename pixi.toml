@@ -26,9 +26,22 @@ python = "3.13.*"
 [feature.py314.dependencies]
 python = "3.14.*"
 
+[feature.pyside6.pypi-dependencies]
+bluesky-widgets = { path = ".", editable = true, extras = ["pyside6"] }
+
+[feature.pyside6.activation.env]
+QT_API = "pyside6"
+
+[feature.pyqt6.pypi-dependencies]
+bluesky-widgets = { path = ".", editable = true, extras = ["pyqt6"] }
+
+[feature.pyqt6.activation.env]
+QT_API = "pyqt6"
 
 [environments]
 py311 = { features = ["py311"] }
 py312 = { features = ["py312"] }
 py313 = { features = ["py313"] }
 py314 = { features = ["py314"] }
+pyside6 = { features = ["py314", "pyside6"] }
+pyqt6 = { features = ["py314", "pyqt6"] }

@@ -52,6 +52,11 @@ pyside6 = [
     "qtpy",
     "matplotlib",
 ]
+pyqt6 = [
+    "PyQt6",
+    "qtpy",
+    "matplotlib",
+]
 complete = [
     "bluesky-widgets[examples,jupyter,pyqt5]",
 ]
