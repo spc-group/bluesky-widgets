@@ -25,7 +25,7 @@ jobs:
 
     strategy:
       matrix:
-        python-env: ["py311", "py312", "py313", "py314"]
+        python-env: ["py311", "py312", "py313", "py314", "pyqt6"]
       fail-fast: false
 
     steps:

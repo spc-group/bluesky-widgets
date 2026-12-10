@@ -26,7 +26,13 @@ def test_datetime_and_QDateTime_round_trip():
     # Current time with only seconds resolution
     now = datetime.now(LOCAL_TIMEZONE).replace(microsecond=0)
     assert datetime_round_trip(now) == now
-    assert datetime_round_trip(ADA_LOVELACE_BIRTHDAY) == ADA_LOVELACE_BIRTHDAY
+    ## Qt5 does not properly handle timezones for old dates. For
+    ## example, when Ada Lovelace was born, Chicago used LMT with a
+    ## UTC offset of -21036 instead of the current offset of
+    ## -21600. Qt6 handles this properly, qt5 does not.
+    assert datetime_round_trip(ADA_LOVELACE_BIRTHDAY) == pytest.approx(
+        ADA_LOVELACE_BIRTHDAY, abs=timedelta(minutes=30)
+    )
 
 
 def test_initial_state(qtbot):
@@ -39,7 +45,7 @@ def test_initial_state(qtbot):
     assert model.since == ADA_LOVELACE_BIRTHDAY
     # ...and view.
     actual_since = as_datetime(view.since_widget.dateTime())
-    assert actual_since == ADA_LOVELACE_BIRTHDAY
+    assert actual_since == pytest.approx(ADA_LOVELACE_BIRTHDAY, abs=timedelta(minutes=30))
 
     assert model.until == timedelta(0)
     actual_until = as_datetime(view.until_widget.dateTime())

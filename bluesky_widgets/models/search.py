@@ -3,13 +3,13 @@ import collections.abc
 import itertools
 from datetime import datetime, timedelta
 
-import dateutil.tz
+from tzlocal import get_localzone
 
 from ..utils.dict_view import UpdateOnlyDict
 from ..utils.event import EmitterGroup, Event
 from ..utils.list import EventedList
 
-LOCAL_TIMEZONE = dateutil.tz.tzlocal()
+LOCAL_TIMEZONE = get_localzone()
 _epoch = datetime(1970, 1, 1, 0, 0, tzinfo=LOCAL_TIMEZONE)
 
 
